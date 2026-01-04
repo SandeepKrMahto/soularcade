@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destiny Diary 💖</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+  body{
+    background: radial-gradient(circle at top, #ffd6ec, #ff9ad5, #ff7ac8);
+    height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    color:white;text-align:center;overflow-y:auto;
+  }
+  h1{font-size:2.5rem;text-shadow:0 0 20px #fff,0 0 40px #ff69b4;margin-bottom:15px;}
+  p{font-size:1.3rem;max-width:90%;line-height:1.8;margin:20px auto;}
+  button{
+    background:rgba(255,255,255,0.2);border:2px solid white;border-radius:35px;
+    padding:12px 30px;font-size:1.2rem;color:white;cursor:pointer;
+    transition:all 0.3s ease;box-shadow:0 0 20px rgba(255,255,255,0.5);margin:10px;
+  }
+  button:hover{background:white;color:#ff1493;transform:scale(1.1);}
+  .hidden{display:none;}
+  #storyContainer{
+    background: radial-gradient(circle at top, #ffd6ec, #ff9ad5, #ff7ac8);
+    padding:30px;border-radius:25px;max-width:90%;
+    box-shadow:0 0 25px rgba(255,255,255,0.5);
+    overflow-y:auto;max-height:80vh;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+  .fadeIn{animation:fadeIn 1s ease forwards;}
+  .heart{
+    position:fixed;animation:float 6s linear infinite;opacity:0.7;
+    font-size:20px;z-index:-1;
+  }
+  @keyframes float{0%{transform:translateY(100vh);}100%{transform:translateY(-10vh) scale(1.5);} }
+  #storyText{font-size:1.3rem;white-space:pre-wrap;line-height:1.8;padding:10px;animation:fadeIn 2s ease forwards;}
+  @keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4, 0 0 30px #ff69b4; }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px #ff1493, 0 0 60px #ff69b4; }
+}
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(0.95); }
+  75% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<h1 id="title" style="animation: glow 3s ease-in-out infinite alternate;">
+  ✨ Destiny Diary 💫
+</h1>
+
+<p id="desc" style="font-size:1.4rem;animation:fadeIn 2s ease;">
+  "Kuch kahaniyaan likhi nahi jaati... <br>
+  Mehsoos ki jaati hain 💕<br>
+  Aaj likhi jaayegi ek kahani, aapke jazbaaton se — <br>
+  <span style='font-weight:bold;color:#fff;'>Priya aur Sandeep ki kahani...💫</span>"
+</p>
+
+<button id="startBtn" style="animation: heartbeat 1.5s infinite;">
+  Begin Your Destiny 💌
+</button>
+
+<p id="subdesc" style="font-size:1rem;opacity:0.9;margin-top:10px;">
+  Har jawab likhega tumhari apni story... 💖
+</p>
+
+
+<div id="questionBox" class="hidden">
+  <h2 id="question" class="fadeIn"></h2>
+  <div id="options"></div>
+</div>
+
+<div id="resultBox" class="hidden">
+  <div id="storyContainer">
+    <h2>✨ Your Story ✨</h2>
+    <p id="storyText"></p>
+  </div>
+
+  <button onclick="restart()">Write Again 🔄</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const questions = [
+  "Aaj Priya aur Sandeep kahaan mile? 🌸",
+  "Sandeep ne sabse pehle kya kaha? 💬",
+  "Priya ne muskurake kya kiya? 😊",
+  "Us pal hawa me kya mehka? 🌷",
+  "Dil ke andar kya mehsoos hua? 💞",
+  "Kaun si jagah unke liye yaadgar ban gayi? 🏞️",
+  "Aasman kaisa tha us din? ☁️",
+  "Kis baat par dono haste rahe? 😂",
+  "Us pal kisne pehle aankh band ki? 🙈",
+  "Kaunsa gaana background me baj raha tha? 🎶",
+  "Kaunsi cheez Priya ne Sandeep ko di? 🎁",
+  "Us waqt mausam kaisa tha? 🌦️",
+  "Kis baat par dono chup ho gaye? 😶",
+  "Priya ke baalon me kya tha? 🌼",
+  "Kaun sa rang unke kapdon me tha? 💗",
+  "Sandeep ne kaunsi line boli jise Priya yaad rakhti hai? ✨",
+  "Kisne pehle haath pakda? 🤝",
+  "Aakhri lafz jo dono ne ek saath kaha? 💫"
+];
+
+const answers = [
+  ["Beach pe", "Garden me", "Cafe corner me", "Lake ke paas"],
+  ["Hi Priya 💖", "Tum muskurao to din ban jaye 😍", "Kya haal hai meri vibe 🌈", "Bas tum mil gayi 💕"],
+  ["Aankhon se kuch kaha 👀", "Thoda sharma gayi 🌸", "Dil se hasi 💞", "Kuch sochne lagi ✨"],
+  ["Phoolon ki khushboo 🌺", "Pehli baarish 🌧️", "Coffee ki mehak ☕", "Dil ka sukoon 💫"],
+  ["Thoda excitement 💥", "Bahut pyaar 💞", "Thoda darr 😅", "Ek ajeeb sa magic ✨"],
+  ["Bench ke paas", "Under the stars 🌙", "Café corner ☕", "Lake ke kinare"],
+  ["Sunny ☀️", "Thoda cloudy ☁️", "Romantic drizzle 🌧️", "Moonlight 💫"],
+  ["Ek silly joke 😂", "Bina wajah ke hasi 💕", "Ek yaad purani", "Kuch pyaari baatein 💞"],
+  ["Priya ne 🙈", "Sandeep ne 😏", "Dono ek saath 💫", "Kisi ne nahi 😜"],
+  ["Kesariya 🎵", "Perfect 💞", "Tum Hi Ho 💫", "Raatan Lambiyan 🌙"],
+  ["Ek letter ✉️", "Chocolate 🍫", "Rose 🌹", "Teddy 🧸"],
+  ["Thandi hawa 🌬️", "Barish ke drops 💧", "Shaam ka suraj 🌅", "Subah ki roshni ☀️"],
+  ["Ek purani baat 💭", "Ek chhoti si galti 😅", "Ek gehri baat 💕", "Bina wajah ka silence 🌙"],
+  ["Rose petals 🌹", "Jasmine 💮", "Hair clip ✨", "Fragrance 💫"],
+  ["Pink 💗", "White 🤍", "Blue 💙", "Black 🖤"],
+  ["Tum meri story ho 💞", "Har pal tumhara hai 💫", "Kabhi door mat jana 🌙", "Bas yahi pal amar hai 💖"],
+  ["Priya ne 💕", "Sandeep ne 💫", "Dono ne ek saath 🤝", "Kismet ne milaya ✨"],
+  ["Love you forever 💕", "See you soon 💫", "Take care 💖", "Miss you always 🌙"]
+];
+
+let current = 0, userChoices = [];
+
+document.getElementById("startBtn").onclick = ()=>{
+  document.getElementById("title").classList.add("hidden");
+  document.getElementById("desc").classList.add("hidden");
+  document.getElementById("startBtn").classList.add("hidden");
+  showQuestion();
+}
+
+function showQuestion(){
+  const qBox = document.getElementById("questionBox");
+  qBox.classList.remove("hidden");
+  document.getElementById("question").innerText = questions[current];
+  const optDiv = document.getElementById("options");
+  optDiv.innerHTML = "";
+  answers[current].forEach(opt=>{
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = ()=>selectAnswer(opt);
+    optDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(ans){
+  userChoices.push(ans);
+  current++;
+  if(current < questions.length){
+    showQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById("questionBox").classList.add("hidden");
+  const res = document.getElementById("resultBox");
+  res.classList.remove("hidden");
+  const storyText = document.getElementById("storyText");
+
+  const s = userChoices;
+  const story = `
+Us din ${s[0].toLowerCase()} milne aaye Priya aur Sandeep. ${s[1]} kaha aur Priya ${s[2].toLowerCase()}.
+Hawa me ${s[3].toLowerCase()} thi, aur dono ke dil me ${s[4].toLowerCase()} tha 💞
+
+Wo jagah — ${s[5]} — aaj bhi unki yaadon me basi hai 💫
+${s[6]} aasman ke neeche, dono ${s[7].toLowerCase()}.
+
+Background me baj raha tha ${s[9]}...
+Priya ne Sandeep ko diya ${s[10]}, jab mausam ${s[11].toLowerCase()} tha.
+
+Ek pal aaya jab ${s[12].toLowerCase()} aur aankhon ne baatein ki 🌙
+Priya ke baalon me ${s[13].toLowerCase()} tha, aur usne pehna tha ${s[14]} dress 💖
+
+Tab ${s[15].toLowerCase()} aur sab kuch thamm sa gaya ✨
+${s[16]} haath pakda aur dono muskuraye 💞
+Aakhri lafz — ${s[17]} 💫
+`;
+
+  typeWriter(story, storyText);
+}
+
+function restart(){ location.reload(); }
+
+function typeWriter(text, element){
+  let i = 0;
+  element.textContent = "";
+  const interval = setInterval(()=>{
+    element.textContent += text[i];
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  }, 35);
+}
+
+function downloadStory(){
+  const element = document.getElementById("storyContainer");
+  html2canvas(element, {
+    scale: 2,
+    backgroundColor: "#ff9ad5",
+    useCORS: true
+  }).then(canvas=>{
+    const link = document.createElement("a");
+    link.download = "My_Story.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=Math.random()*2+3+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>

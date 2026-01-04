@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priya Special 💞</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top left, #ffb6c1, #ff69b4, #ff1493);
+    overflow: hidden;
+    color: white;
+    text-align: center;
+    perspective: 800px;
+  }
+
+  h1, h2, p {
+    margin: 10px 0;
+    animation: fadeIn 1.2s ease forwards;
+    text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px #ff1493;
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    transform: rotateY(10deg);
+  }
+
+  h2 {
+    font-size: 2rem;
+    transform: rotateY(-10deg);
+  }
+
+  p {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    padding: 0 20px;
+  }
+
+  button {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid white;
+    border-radius: 35px;
+    padding: 12px 30px;
+    margin-top: 20px;
+    font-size: 1.3rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  }
+
+  button:hover {
+    background: white;
+    color: #ff1493;
+    transform: scale(1.1);
+    box-shadow: 0 0 30px white;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* floating hearts */
+  .heart {
+    position: fixed;
+    color: #fff;
+    animation: float 6s linear infinite;
+    font-size: 22px;
+    opacity: 0.7;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(1);}
+    100% { transform: translateY(-10vh) scale(1.5);}
+  }
+</style>
+</head>
+<body>
+
+<h1 id="text">Hii Priya 💖</h1>
+<button id="nextBtn">Hii Sandeep 💫</button>
+
+<div id="stage2" class="hidden">
+  <h2>Kaise hain aap? 🌹</h2>
+  <button onclick="goodMood()">Main acchi hoon 😄</button>
+  <button onclick="badMood()">Thoda theek nahi 😔</button>
+</div>
+
+<div id="goodMood" class="hidden">
+  <h2>Wahh, lagta hai aaj khushiyo ne bhi aapke saath coffee pi li ☕💖</h2>
+  <p>
+   Aapki smile ek magic jaise lagti hai,
+Jo dil se udaasi mita deti hai 💫<br><br>
+Aapke khush hone se lagta hai,
+Har pal me thoda pyaar ghul gaya hai 💕
+  </p>
+  <button onclick="gameStart()">Chaliye ek chhota sa game kheltay hain 🎮</button>
+</div>
+
+<div id="badMood" class="hidden">
+  <h2>Arre koi baat nahi... aapka mood hum thik kar denge 🌈</h2>
+  <p>
+    Kyunki udaas chehra aap par suit nahi karta,  
+    Thoda muskura dijiye... dil seedha dil tak pahunchta 💫<br><br>
+    Kehte hain, jahan Priya hasti hain, wahin phool khil jaate hain 💐  
+    Toh chaliye, ek game ke saath thoda smile aa jaye 💕
+  </p>
+  <button onclick="gameStart()">Chaliye ek game kheltay hain 💞</button>
+</div>
+
+<div id="gameStage" class="hidden">
+  <h2>Start karu? 😏</h2>
+  <p>Ye sirf game nahi, ek sweet si kahani ka start hai 💫<br>Har click me chhupa ek cute sa dil ka part hai 💖</p>
+  <button onclick="startYes()">Haanji 💫</button>
+  <button onclick="startNo()">Naaji 😜</button>
+</div>
+
+<div id="finalStage" class="hidden">
+  <h2>“Naa” ka matlab bhi “Haan” hota hai na, Priya ji? 😍</h2>
+  <p>
+    Itna hi toh sapna hai... aap hamesha yunhi haste rahein 💫<br><br>
+   💕 Bas aapki ek muskaan chahiye... baaki din apne aap khubsurat ho jaata hai ✨
+  </p>
+  <button onclick="letsGo()">Let's Go ❤️</button>
+</div>
+
+<div id="letsGoStage" class="hidden">
+  <h2>Game Starting... 💞</h2>
+  <p>Ab ek chhoti si kahani likhi jaane wali hai... hasi, baat aur thodi si feeling ke saath 💖</p>
+</div>
+
+<script>
+  const nextBtn = document.getElementById("nextBtn");
+  const text = document.getElementById("text");
+  const stage2 = document.getElementById("stage2");
+  const good = document.getElementById("goodMood");
+  const bad = document.getElementById("badMood");
+  const game = document.getElementById("gameStage");
+  const final = document.getElementById("finalStage");
+  const letsGoStage = document.getElementById("letsGoStage");
+
+  nextBtn.onclick = () => {
+    text.classList.add("hidden");
+    nextBtn.classList.add("hidden");
+    stage2.classList.remove("hidden");
+  }
+
+  function goodMood() {
+    stage2.classList.add("hidden");
+    good.classList.remove("hidden");
+  }
+
+  function badMood() {
+    stage2.classList.add("hidden");
+    bad.classList.remove("hidden");
+  }
+
+  function gameStart() {
+    good.classList.add("hidden");
+    bad.classList.add("hidden");
+    game.classList.remove("hidden");
+  }
+
+  function startYes() {
+    game.classList.add("hidden");
+    letsGoStage.classList.remove("hidden");
+
+    // ⏱ Delay before redirect (4 seconds)
+    setTimeout(() => {
+      window.location.href = "game.html"; // 🔗 apna game page name daal yahan
+    }, 4000);
+  }
+
+  function startNo() {
+    game.classList.add("hidden");
+    final.classList.remove("hidden");
+  }
+
+  function letsGo() {
+    final.classList.add("hidden");
+    letsGoStage.classList.remove("hidden");
+
+    // ⏱ 4-second pause before redirect
+    setTimeout(() => {
+      window.location.href = "game.html";
+    }, 4000);
+  }
+
+  // floating hearts animation
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+  }
+  setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
